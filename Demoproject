@@ -1,0 +1,40 @@
+package Demo;
+
+import org.openqa.selenium.By;
+import org.openqa.selenium.WebElement;
+import org.openqa.selenium.chrome.ChromeDriver;
+
+public class Test {
+
+	public static void main(String[] args) {
+		// TODO Auto-generated method stub
+		   String Url="https://practicetestautomation.com/practice-test-login/";
+		   ChromeDriver browser = new ChromeDriver();
+		   browser.get(Url);   
+		   WebElement User_Name = browser.findElement(By.id("username"));
+		   User_Name.sendKeys("student");
+		   WebElement Password = browser.findElement(By.id("password"));
+		   Password.sendKeys("Password23");
+		   browser.findElement(By.id("submit")).click();
+		   String logurl = browser.getCurrentUrl();
+		   if(logurl.equals("https://practicetestautomation.com/logged-in-successfully/")) {		
+		   WebElement login = browser.findElement(By.className("post-title"));
+		   System.out.println(login.getText());
+		   }
+		   else 
+		   System.out.println("Check Your username and Password");
+		   WebElement login = browser.findElement(By.className("post-title"));
+		   browser.findElement(By.xpath("//a[text()='Log out']")).click();
+		   WebElement logout = browser.findElement(By.xpath("//h2[text()='Test logout']"));
+		   String logouts = browser.getCurrentUrl();
+		   if(Url.equals(logouts)) {
+		   WebElement logout1 = browser.findElement(By.xpath("//h2[text()='Test login']"));
+		   System.out.println(logout1.getText());
+		   System.out.println("Current URL"+browser.getCurrentUrl());
+		   browser.close();
+		   }
+		   else 
+		   System.out.println();
+			  
+	}
+};
